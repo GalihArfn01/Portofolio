@@ -79,7 +79,7 @@
     ],
     "techStack": ["React", "Vite", "Tailwind CSS", "Framer Motion", "Lucide React", "JavaScript"],
     "demoUrl": "",
-    "githubUrl": "",
-    "isPlaceholder": true
+    "githubUrl": "https://github.com/GalihArfn01/Portofolio",
+    "isPlaceholder": false
   }
 ]
