@@ -1,0 +1,48 @@
+{
+  "name": "Muhammad Galih Arifin",
+  "location": "Kab. Boyolali, Jawa Tengah",
+  "phone": "+62 813 26029608",
+  "roleHeadline": "Fresh Graduate Informatika | Data & Algoritma",
+  "tagline": "Data, algoritma, dan machine learning — dari skripsi Genetic Algorithm hingga pengalaman layanan pelanggan.",
+  "avatarUrl": "./images/profile.jpeg",
+  "cvGoogleDriveUrl": "https://drive.google.com/file/d/1SGDoHF-OAZVLQamzmiJENInFXl9oO9Sp/view?usp=sharing",
+  "aboutBio": "Saya adalah fresh graduate jurusan Informatika dengan skripsi berjudul \"Optimasi Penjadwalan Shift Customer Service Agent Menggunakan Genetic Algorithm\". Saya menyukai bidang yang berkaitan dengan data dan algoritma, serta memiliki pengetahuan tentang Decision Tree, Random Forest, XGBoost, Naive Bayes, dan Genetic Algorithm. Saya pernah menjadi Sekretaris Organisasi Mahasiswa (Ormawa) yang bertanggung jawab atas kebutuhan harian dan event. Saya juga memiliki pengalaman lebih dari satu tahun sebagai Customer Service Agent, menangani pemesanan dan target penjualan, menjawab pertanyaan serta keluhan pelanggan, mengumpulkan feedback melalui telepon, dan melayani beberapa pelanggan secara bersamaan melalui live chat.",
+  "education": [
+    {
+      "id": "edu-1",
+      "degree": "Informatika",
+      "institution": "STMIK AMIKOM Surakarta",
+      "period": "September 2022 - Agustus 2026",
+      "description": "Skripsi: Optimasi Penjadwalan Shift Customer Service Agent Menggunakan Genetic Algorithm."
+    },
+    {
+      "id": "edu-2",
+      "degree": "MIPA (Matematika dan Ilmu Pengetahuan Alam)",
+      "institution": "Madrasah Aliyah Negeri 1 Surakarta",
+      "period": "Juli 2019 - Juni 2022",
+      "description": "Jurusan Matematika dan Ilmu Pengetahuan Alam."
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp-1",
+      "role": "Agent Call Center",
+      "company": "PT. Sarimelati Kencana Tbk",
+      "period": "Maret 2025 - Sekarang",
+      "description": "Inbound sales dan pemprosesan pesanan, informasi produk serta penanganan keluhan pelanggan, outbound feedback, dan dukungan live chat dengan beberapa percakapan secara bersamaan."
+    },
+    {
+      "id": "exp-2",
+      "role": "Sekretaris Organisasi Mahasiswa (Ormawa)",
+      "company": "Organisasi Mahasiswa (Ormawa)",
+      "period": "November 2023 - November 2024",
+      "description": "Mengelola dokumen administrasi, notulen rapat, dan arsip organisasi; mengoordinasikan komunikasi antar anggota dan panitia; menyusun timeline serta laporan kegiatan."
+    }
+  ],
+  "socialLinks": {
+    "github": "https://github.com/GalihArfn01",
+    "linkedin": "",
+    "instagram": "",
+    "email": "galiharfn001@gmail.com"
+  }
+}

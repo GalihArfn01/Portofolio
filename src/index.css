@@ -1,0 +1,101 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --primary-accent: #38BDF8;
+    --accent-light: #0284C7;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: #030712;
+    color: #F8FAFC;
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(56, 189, 248, 0.3);
+    color: #E0F2FE;
+  }
+}
+
+@layer utilities {
+  /* Tipografi santai khusus hero (tetap selaras dengan nuansa luar angkasa) */
+  .gallery-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #79F1F8 transparent;
+  }
+
+  .gallery-scroll::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .gallery-scroll::-webkit-scrollbar-track {
+    background: rgba(108, 117, 125, 0.15);
+    border-radius: 999px;
+  }
+
+  .gallery-scroll::-webkit-scrollbar-thumb {
+    background: rgba(121, 241, 248, 0.55);
+    border-radius: 999px;
+  }
+
+  .font-display {
+    font-family: "Orbitron", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .font-casual {
+    font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .font-hand {
+    font-family: "Caveat", ui-sans-serif, cursive;
+  }
+
+  /* Kalibrasi aset roket: hidung menghadap ke atas saat rotate = 0.
+     Layar kecil diperkecil agar tidak menutupi teks. */
+  .rocket-art {
+    transform: translate(-50%, -50%) rotate(-45deg) scale(0.68);
+    transform-origin: center center;
+  }
+
+  @media (min-width: 768px) {
+    .rocket-art {
+      transform: translate(-50%, -50%) rotate(-45deg) scale(1);
+    }
+  }
+
+  /* Modal preview: batasi tinggi ke viewport. Header berada di luar area
+     scroll, jadi konten tidak pernah menimpa label kategori. */
+  .preview-modal-shell {
+    max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - 2rem);
+    overflow: hidden;
+  }
+
+  .preview-modal-scroll {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .preview-modal-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .preview-modal-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .preview-modal-scroll::-webkit-scrollbar-thumb {
+    background: rgba(56, 189, 248, 0.35);
+    border-radius: 999px;
+  }
+}

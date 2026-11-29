@@ -1,0 +1,85 @@
+[
+  {
+    "id": "shift-scheduling-ga",
+    "title": "GA Shift Scheduler — Penjadwalan Shift Otomatis",
+    "image": "./images/ga-dashboard.png",
+    "category": "Skripsi & AI Optimization",
+    "summary": "Sistem penjadwalan shift mingguan berbasis Algoritma Genetika untuk contact center. Jadwal disusun otomatis per hari, section, dan shift dengan mempertimbangkan level kompetensi agent, kebutuhan operasional, off request, dan batas istirahat antar shift.",
+    "highlights": [
+      "Hard constraint dijamin terpenuhi: semua slot terisi, tanpa dobel booking, level sesuai section, dan hanya agent aktif.",
+      "Soft constraint dioptimasi lewat fungsi fitness: prioritas off request, pemerataan beban, dan istirahat minimal 11 jam.",
+      "Populasi 100 kromosom, 400 generasi, tournament selection, crossover, mutasi 1%, dan elitisme 10%.",
+      "Generate jadwal asynchronous lewat queue, wizard 4 langkah, grid review PIC, tukar jadwal, dan ekspor Excel.",
+      "65 run benchmark parameter GA; seluruh 134/134 slot kebutuhan berhasil terisi (unfilled = 0)."
+    ],
+    "techStack": ["Laravel 12", "PHP 8.2", "Genetic Algorithm", "MySQL", "SQLite", "Blade", "Tailwind CSS 4", "Alpine.js", "PhpSpreadsheet", "Pest"],
+    "demoUrl": "",
+    "githubUrl": "https://github.com/GalihArfn01/GA_Shift_Scheduler",
+    "isPlaceholder": false
+  },
+  {
+    "id": "colab-xgboost-cuaca",
+    "title": "Prediksi Cuaca Seattle dengan XGBoost & Tuning Hyperparameter",
+    "image": "./images/python-logo.png",
+    "category": "Data Science & Machine Learning",
+    "summary": "Notebook Google Colab untuk klasifikasi kondisi cuaca pada dataset Seattle Weather. Membandingkan XGBoost dengan Gradient Boosting, lalu mencari parameter terbaik lewat RandomizedSearchCV.",
+    "highlights": [
+      "Pembersihan data, encoding label cuaca, dan split data latih/uji dengan scikit-learn.",
+      "Model XGBoost dengan evaluasi classification report dan accuracy score.",
+      "Tuning hyperparameter GradientBoostingClassifier menggunakan RandomizedSearchCV."
+    ],
+    "techStack": ["Python", "Google Colab", "pandas", "scikit-learn", "XGBoost"],
+    "demoUrl": "https://colab.research.google.com/drive/1T-zUslVqS4PJXeZNVgzJ5lVT7ioj875L?usp=sharing",
+    "githubUrl": "https://colab.research.google.com/drive/1T-zUslVqS4PJXeZNVgzJ5lVT7ioj875L?usp=sharing",
+    "isPlaceholder": false
+  },
+  {
+    "id": "colab-random-forest-cuaca",
+    "title": "Klasifikasi Cuaca Seattle dengan Random Forest & Grid Search",
+    "image": "./images/python-logo.png",
+    "category": "Data Science & Machine Learning",
+    "summary": "Notebook Google Colab untuk memprediksi kategori cuaca Seattle memakai Random Forest, lengkap dengan pencarian parameter terbaik dan analisis confusion matrix.",
+    "highlights": [
+      "Label encoding pada target cuaca dan pemisahan fitur tanggal dengan label.",
+      "RandomForestClassifier dengan 100 trees, dievaluasi memakai akurasi dan confusion matrix.",
+      "GridSearchCV untuk tuning parameter terbaik, dibandingkan akurasi sebelum dan sesudah tuning."
+    ],
+    "techStack": ["Python", "Google Colab", "pandas", "scikit-learn", "seaborn", "matplotlib"],
+    "demoUrl": "https://colab.research.google.com/drive/1OpEEEa7F0Bpgdb3FBTKH6EMXCbWObMyM?usp=sharing",
+    "githubUrl": "https://colab.research.google.com/drive/1OpEEEa7F0Bpgdb3FBTKH6EMXCbWObMyM?usp=sharing",
+    "isPlaceholder": false
+  },
+  {
+    "id": "colab-decision-tree-cuaca",
+    "title": "Klasifikasi Cuaca Seattle dengan Decision Tree & Visualisasi Model",
+    "image": "./images/python-logo.png",
+    "category": "Data Science & Machine Learning",
+    "summary": "Notebook Google Colab yang melatih Decision Tree classifier untuk dataset cuaca Seattle, melakukan tuning dengan GridSearchCV, memvalidasi dengan cross-validation, dan memvisualisasi pohon keputusan.",
+    "highlights": [
+      "Feature engineering sederhana: encoding kategori cuaca dan penghapusan kolom tanggal.",
+      "Tuning parameter Decision Tree via GridSearchCV serta evaluasi classification report dan confusion matrix.",
+      "Visualisasi struktur model dengan plot_tree agar keputusan model mudah dibaca."
+    ],
+    "techStack": ["Python", "Google Colab", "pandas", "scikit-learn", "matplotlib"],
+    "demoUrl": "https://colab.research.google.com/drive/15Y3ewvSF3_0g6RZx_YzsFLG-hxo2qbQO?usp=sharing",
+    "githubUrl": "https://colab.research.google.com/drive/15Y3ewvSF3_0g6RZx_YzsFLG-hxo2qbQO?usp=sharing",
+    "isPlaceholder": false
+  },
+  {
+    "id": "interactive-portfolio",
+    "title": "Portfolio Interaktif — React, Vite & Tailwind CSS",
+    "image": "./images/portofolio-preview.png",
+    "category": "Frontend & Creative Motion",
+    "summary": "Website portofolio pribadi dengan navigasi scrollytelling antar planet, tipografi hero khas luar angkasa, tema khusus tiap halaman (Martian Dust untuk Kontak dan Lunar Regolith untuk Galeri), serta panel kustomisasi tampilan berbasis localStorage.",
+    "highlights": [
+      "Scrollytelling Bumi → Bulan → Mars dengan latar atmosfer dan cakrawala penuh layar.",
+      "Visual customizer (Edit Mode): tema, konten, proyek, sertifikat, dan galeri dengan export JSON.",
+      "Galeri horizontal dengan scroll mouse yang berubah arah saat kursor masuk area.",
+      "Animasi motion halus, responsif, dan siap di-deploy sebagai static site di Vercel/GitHub Pages."
+    ],
+    "techStack": ["React", "Vite", "Tailwind CSS", "Framer Motion", "Lucide React", "JavaScript"],
+    "demoUrl": "",
+    "githubUrl": "",
+    "isPlaceholder": true
+  }
+]

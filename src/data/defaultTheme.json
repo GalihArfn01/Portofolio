@@ -1,0 +1,12 @@
+{
+  "themeName": "Deep Cosmic & Shooting Stars",
+  "primaryAccent": "#38BDF8",
+  "primaryAccentHover": "#0EA5E9",
+  "accentLight": "#0369A1",
+  "accentGlow": "rgba(56, 189, 248, 0.25)",
+  "activeShowcaseOption": 3,
+  "motionIntensity": "full",
+  "auroraEnabled": true,
+  "shootingStarsEnabled": true,
+  "shootingStarFrequency": "medium"
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "gal-foto-formal",
+    "title": "Foto Formal",
+    "caption": "Dokumentasi: Foto Formal",
+    "imageUrl": "./images/gallery/foto-formal.jpeg"
+  },
+  {
+    "id": "gal-prosesi-wisuda",
+    "title": "Prosesi Wisuda S1 Informatika",
+    "caption": "Dokumentasi: Prosesi Wisuda S1 Informatika",
+    "imageUrl": "./images/gallery/prosesi-wisuda.jpg"
+  },
+  {
+    "id": "gal-kepanitiaan-ppm-2024",
+    "title": "Kepanitiaan PPM 2024",
+    "caption": "Dokumentasi: Kepanitiaan PPM 2024",
+    "imageUrl": "./images/gallery/kepanitiaan-ppm-2024.jpg"
+  },
+  {
+    "id": "gal-kepanitiaan-ppm-2024-2",
+    "title": "Kepanitiaan PPM 2024",
+    "caption": "Dokumentasi: Kepanitiaan PPM 2024",
+    "imageUrl": "./images/gallery/kepanitiaan-ppm-2024-2.jpeg"
+  },
+  {
+    "id": "gal-kepanitiaan-dies-natalis-fesma-2024",
+    "title": "Kepanitiaan Dies Natalis dan Fesma 2024",
+    "caption": "Dokumentasi: Kepanitiaan Dies Natalis dan Fesma 2024",
+    "imageUrl": "./images/gallery/kepanitiaan-dies-natalis-fesma-2024.jpg"
+  },
+  {
+    "id": "gal-kepanitiaan-dies-natalis-fesma-2024-2",
+    "title": "Kepanitiaan Dies Natalis dan Fesma 2024",
+    "caption": "Dokumentasi: Kepanitiaan Dies Natalis dan Fesma 2024",
+    "imageUrl": "./images/gallery/kepanitiaan-dies-natalis-fesma-2024-2.jpg"
+  }
+]

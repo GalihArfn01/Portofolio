@@ -1,0 +1,82 @@
+[
+  {
+    "id": "cert-pemakalah-semnas-2024",
+    "title": "Sertifikat Pemakalah SEMNASA 2024",
+    "issuer": "STMIK AMIKOM Surakarta",
+    "issueDate": "2024",
+    "credentialId": "0228/SERT.SEMNASA/AMIKOM SKA/XI/2024",
+    "verifyUrl": "https://drive.google.com/file/d/1s9nQ32vog-PDKl-5v0CvEZTi48eDSZKv/view?usp=drive_link",
+    "skills": ["Pemakalah", "Seminar Nasional", "Publikasi Ilmiah", "Website Dashboard", "DCN", "SEMNASA"],
+    "summary": "Sertifikat Pemakalah di Seminar Nasional AMIKOM Surakarta, nomor 0228/SERT.SEMNASA/AMIKOM SKA/XI/2024. Diberikan kepada tim (Muhammad Galih Arifin, Akbar Rizky Dio Saputra, Andika Ilham Pradana, Riyan Abdul Aziz) atas makalah \"Pengembangan Website Dashboard di Dopminer Cyber Network (DCN)\". Acara berlangsung 23 November 2024."
+  },
+  {
+    "id": "cert-peserta-semnas-2023",
+    "title": "Sertifikat Peserta SEMNASA 2023",
+    "issuer": "STMIK AMIKOM Surakarta",
+    "issueDate": "2023",
+    "credentialId": "0702/SERT SEMNASA/AMIKOM SURAKARTA/XI/2023",
+    "verifyUrl": "https://drive.google.com/file/d/18GjaBwpKsi0nsSlrsmYfmsNm9NLiM_wY/view?usp=drive_link",
+    "skills": ["Peserta", "Seminar Nasional", "SEMNASA", "Teknologi Informasi"],
+    "summary": "Sertifikat Peserta Seminar Nasional AMIKOM Surakarta, nomor 0702/SERT SEMNASA/AMIKOM SURAKARTA/XI/2023. Peserta SEMNASA 25 November 2023 dengan tema \"Kreativitas dan Inovasi dalam Era Akselesari Teknologi Informasi\"."
+  },
+  {
+    "id": "cert-panitia-dies-natalis-19",
+    "title": "Sertifikat Panitia Dies Natalis ke-19 dan Festival Mahasiswa",
+    "issuer": "STMIK AMIKOM Surakarta",
+    "issueDate": "2024",
+    "credentialId": "Panitia Dies Natalis ke-19 / Festival Mahasiswa 2024",
+    "verifyUrl": "https://drive.google.com/file/d/16YCCMOxWlMbleQ1yWt-xD0GHM47F8MYZ/view?usp=drive_link",
+    "skills": ["Panitia", "Organisasi Kemahasiswaan", "Dies Natalis", "Festival Mahasiswa", "Kepanitiaan"],
+    "summary": "Sertifikat Penghargaan sebagai Panitia peringatan Hari Berdiri STMIK AMIKOM Surakarta ke-19 dan Festival Mahasiswa bertema \"Mengikuti Jejak, Mewarnai Masa Depan\", 24–25 Juni 2024."
+  },
+  {
+    "id": "cert-panitia-ppm-2023",
+    "title": "Sertifikat Panitia Pengembangan Potensi Mahasiswa (PPM)",
+    "issuer": "Organisasi Mahasiswa STMIK AMIKOM Surakarta",
+    "issueDate": "2023",
+    "credentialId": "Panitia PPM 2023",
+    "verifyUrl": "https://drive.google.com/file/d/18KL9B_JnnyolP-9HZuepzSufdMIUgyPD/view?usp=drive_link",
+    "skills": ["Panitia", "Organisasi Kemahasiswaan", "PPM", "Kepanitiaan"],
+    "summary": "Sertifikat Pengembangan Potensi Mahasiswa sebagai Panitia kegiatan PPM pada 23–25 September 2023 yang diselenggarakan oleh Organisasi Mahasiswa STMIK AMIKOM Surakarta."
+  },
+  {
+    "id": "cert-peserta-semnas-2024",
+    "title": "Sertifikat Peserta SEMNASA 2024",
+    "issuer": "STMIK AMIKOM Surakarta",
+    "issueDate": "2024",
+    "credentialId": "0467/SERT.SEMNASA/AMIKOM SKA/XI/2024",
+    "verifyUrl": "https://drive.google.com/file/d/1OKL6Pksq1CnXGWOQvRxB78KJ86DtqJIq/view?usp=drive_link",
+    "skills": ["Peserta", "Seminar Nasional", "SEMNASA", "Kecerdasan Buatan", "Keamanan Siber"],
+    "summary": "Sertifikat Peserta Seminar Nasional AMIKOM Surakarta, nomor 0467/SERT.SEMNASA/AMIKOM SKA/XI/2024. Peserta SEMNASA 23 November 2024 dengan tema \"Kecerdasan Buatan dan Keamanan Siber sebagai Pilar Utama Ekonomi Kreatif di Era Digital\"."
+  },
+  {
+    "id": "cert-peserta-semnas-2025",
+    "title": "Sertifikat Peserta SEMNASA 2025",
+    "issuer": "STMIK AMIKOM Surakarta",
+    "issueDate": "2025",
+    "credentialId": "503/SEMNASA-PS/AMIKOM_SKA/XI/2025",
+    "verifyUrl": "https://drive.google.com/file/d/1JN1dQUlD_Jm3TrTfAXMs2AAaGmCcd0S8/view?usp=drive_link",
+    "skills": ["Peserta", "Seminar Nasional", "SEMNASA", "Artificial Intelligence", "Multimedia"],
+    "summary": "Sertifikat Peserta Seminar Nasional AMIKOM Surakarta, nomor 503/SEMNASA-PS/AMIKOM_SKA/XI/2025. Peserta SEMNASA 29 November 2025 dengan tema \"Transformasi Kampus Berdampak Melalui Artificial Intelligence dan Multimedia\"."
+  },
+  {
+    "id": "cert-applied-microsoft-office",
+    "title": "Sertifikat Applied Microsoft Office (ACTION)",
+    "issuer": "Trust Training Partners (Microsoft Partner) bersama STMIK AMIKOM Surakarta",
+    "issueDate": "2025",
+    "credentialId": "25NL00347",
+    "verifyUrl": "https://drive.google.com/file/d/1rgTYNOdeVThesH8NDJ1mtdcwFQWOMq74/view?usp=drive_link",
+    "skills": ["Microsoft Office", "Administrasi Dokumen", "ACTION", "Trust Training Partners", "Sertifikasi Kompetensi"],
+    "summary": "Sertifikat Accelerated Competency Training and Certification (ACTION) Program: Applied Microsoft Office, nomor 25NL00347. Dinyatakan lulus seluruh persyaratan program pelatihan dan sertifikasi Applied Microsoft Office pada 24 Februari 2025."
+  },
+  {
+    "id": "cert-sekretaris-ormawa",
+    "title": "Sertifikat Sekretaris Organisasi Mahasiswa",
+    "issuer": "STMIK AMIKOM Surakarta",
+    "issueDate": "2024",
+    "credentialId": "0216/A/AMIKOM-SKA_KET/XII/2024",
+    "verifyUrl": "https://drive.google.com/file/d/1PUhWBGUZqA408uHRH426C4eoh6A3QVPc/view?usp=drive_link",
+    "skills": ["Sekretaris", "Organisasi Mahasiswa", "Kepemimpinan", "Administrasi", "Organisasi Kemahasiswaan"],
+    "summary": "Sertifikat Penghargaan sebagai Sekretaris Organisasi Mahasiswa, nomor 0216/A/AMIKOM-SKA_KET/XII/2024. Menjabat sebagai Sekretaris Organisasi Mahasiswa STMIK Amikom Surakarta periode 2023/2024. Sertifikat diterbitkan 16 Desember 2024."
+  }
+]
