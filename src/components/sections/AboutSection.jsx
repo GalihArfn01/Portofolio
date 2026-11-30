@@ -5,7 +5,7 @@ import { usePortfolio } from "../../context/PortfolioContext";
 import { scrollVariants, viewportOnce } from "../../hooks/useScrollAnimation";
 
 export default function AboutSection() {
-  const { profile, setIsEditDrawerOpen } = usePortfolio();
+  const { profile } = usePortfolio();
   const [hoveredEduId, setHoveredEduId] = useState(null);
   const [hoveredExpId, setHoveredExpId] = useState(null);
   const sectionRef = useRef(null);
@@ -55,12 +55,6 @@ export default function AboutSection() {
             <span>Lihat CV Lengkap (Google Drive)</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
-          <button
-            onClick={() => setIsEditDrawerOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-[#111A36] px-4 py-2.5 text-xs font-medium text-slate-200 transition-colors hover:border-sky-400 hover:text-sky-300"
-          >
-            Edit Bio &amp; CV Link
-          </button>
         </div>
       </motion.div>
 

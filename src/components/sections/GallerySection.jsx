@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { motion } from "motion/react";
-import { Image as ImageIcon, ZoomIn, Plus, ArrowRight } from "lucide-react";
+import { Image as ImageIcon, ZoomIn, ArrowRight } from "lucide-react";
 import { usePortfolio } from "../../context/PortfolioContext";
 import { viewportOnce } from "../../hooks/useScrollAnimation";
 
@@ -8,7 +8,7 @@ import { viewportOnce } from "../../hooks/useScrollAnimation";
 const CARD = "group relative h-64 shrink-0 snap-center overflow-hidden rounded-3xl border border-[#6c757d] bg-[#212529]/70 shadow-lg backdrop-blur-xl transition-all duration-300 hover:border-[#79F1F8] hover:shadow-[0_0_24px_rgba(121,241,248,0.18)]";
 
 export default function GallerySection() {
-  const { gallery, setActiveLightboxImage, setIsEditDrawerOpen } = usePortfolio();
+  const { gallery, setActiveLightboxImage } = usePortfolio();
   const scrollRef = useRef(null);
 
   // Saat kursor di dalam area galeri, scroll mouse dipetakan ke sumbu horizontal.
@@ -119,21 +119,6 @@ export default function GallerySection() {
         arahkan kursor ke galeri · scroll mouse untuk horizontal <ArrowRight className="h-3.5 w-3.5" />
       </motion.p>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={viewportOnce}
-        transition={{ delay: 0.4, duration: 0.4 }}
-        className="relative z-10 mt-6 text-center"
-      >
-        <button
-          onClick={() => setIsEditDrawerOpen(true)}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-[#79F1F8]/50 bg-[#212529]/70 px-4 py-2 text-xs font-semibold text-[#79F1F8] backdrop-blur-xl transition-colors hover:border-[#79F1F8] hover:bg-[#212529] hover:text-[#FFFFFF]"
-        >
-          <Plus className="h-3.5 w-3.5" />
-          <span>Kelola Foto Galeri via Edit Mode</span>
-        </button>
-      </motion.div>
     </section>
   );
 }

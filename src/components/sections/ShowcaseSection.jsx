@@ -9,7 +9,7 @@ import ShowcaseOption2 from "../showcase/ShowcaseOption2";
 import ShowcaseOption3 from "../showcase/ShowcaseOption3";
 
 export default function ShowcaseSection() {
-  const { theme, setTheme } = usePortfolio();
+  const { theme } = usePortfolio();
 
   return (
     <section id="showcase" className="relative z-10 mx-auto max-w-5xl px-4 py-20">
@@ -36,31 +36,6 @@ export default function ShowcaseSection() {
           </p>
         </div>
 
-        {/* Showcase layout switcher */}
-        <motion.div
-          variants={scrollVariants}
-          initial="hiddenRight"
-          whileInView="visibleRight"
-          viewport={viewportOnce}
-          custom={0.1}
-          className="flex items-center gap-2"
-        >
-          <div className="flex rounded-xl border border-sky-500/20 bg-[#0B132B]/80 p-1 text-xs backdrop-blur-md">
-            {[3].map((opt) => (
-              <button
-                key={opt}
-                onClick={() => setTheme((prev) => ({ ...prev, activeShowcaseOption: opt }))}
-                className={`rounded-lg px-2.5 py-1 font-medium transition-colors ${
-                  theme.activeShowcaseOption === opt
-                    ? "bg-sky-500 text-slate-950 font-bold shadow-[0_0_10px_rgba(56,189,248,0.5)]"
-                    : "text-slate-300 hover:text-white"
-                }`}
-              >
-                Opsi {opt}
-              </button>
-            ))}
-          </div>
-        </motion.div>
       </motion.div>
 
       {/* Render active showcase option — melayang ringan (low-gravity) */}
