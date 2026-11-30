@@ -15,6 +15,10 @@ export default function PortfolioZoomTransition() {
   const textOpacity = useTransform(scrollYProgress, [0, 0.6, 0.9], [1, 0.9, 0]);
   const letterSpacing = useTransform(scrollYProgress, [0, 0.5], ["0.15em", "0em"]);
 
+  // Scroll hint fades out early
+  const hintOpacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
+  const hintY = useTransform(scrollYProgress, [0, 0.2], [0, -12]);
+
   return (
     <div ref={containerRef} className="relative h-[180vh] w-full">
       <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden">
@@ -24,7 +28,7 @@ export default function PortfolioZoomTransition() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            style={{ opacity: textOpacity }}
+            style={{ opacity: hintOpacity }}
             className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-950/70 px-3.5 py-1 text-xs font-semibold text-sky-300"
           >
             <Sparkles className="h-3.5 w-3.5 text-sky-400" />
@@ -48,6 +52,12 @@ export default function PortfolioZoomTransition() {
             <span>FOLIO</span>
           </motion.div>
 
+          <motion.p
+            style={{ opacity: hintOpacity, y: hintY }}
+            className="mt-6 text-xs font-medium uppercase tracking-widest text-slate-400"
+          >
+            Scroll ke bawah untuk menembus portal portofolio ↓
+          </motion.p>
         </div>
       </div>
     </div>

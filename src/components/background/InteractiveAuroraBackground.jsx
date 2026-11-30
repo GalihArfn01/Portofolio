@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState, useMemo } from "react";
-import { motion, useSpring, useMotionValue, useTransform } from "motion/react";
+import { motion, useScroll, useSpring, useMotionValue, useTransform } from "motion/react";
 import { usePortfolio } from "../../context/PortfolioContext";
 
 /**
@@ -22,6 +22,19 @@ import { usePortfolio } from "../../context/PortfolioContext";
 export default function InteractiveAuroraBackground() {
   const { theme } = usePortfolio();
   const [mounted, setMounted] = useState(false);
+
+  // ─── Atmosfer antar-planet mengikuti scroll global ───
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 70,
+    damping: 24,
+    restDelta: 0.001,
+  });
+  // Diselaraskan dengan section: About ~0.14, Showcase ~0.67, Galeri ~0.9, Kontak ~0.97.
+  // About tetap luar angkasa; biru Bumi muncul saat Showcase, debu Mars di Kontak.
+  const earthOpacity = useTransform(smoothProgress, [0, 0.12, 0.58, 0.66, 0.76], [0, 0.1, 0.15, 0.85, 0.2]);
+  const moonOpacity = useTransform(smoothProgress, [0, 0.14, 0.62, 0.7, 0.9, 0.97, 1], [0.9, 0.9, 0.9, 0.5, 0.8, 0.35, 0.35]);
+  const marsOpacity = useTransform(smoothProgress, [0.9, 0.97, 1], [0, 1, 1]);
 
   // Normalized cursor offset (-1 to 1) for multi-layer parallax
   const normX = useMotionValue(0);
@@ -397,9 +410,33 @@ export default function InteractiveAuroraBackground() {
       {/* ─── 1. Deep Cosmic Midnight Gradient Base ─── */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#030712] via-[#080d21] to-[#040816]" />
 
-      {/* ─── 2. Cosmic Nebulae (Deep Cerulean & Soft Cosmic Glow) ─── */}
+      {/* ─── 2. Atmosfer Bumi: langit biru cerah ─── */}
+      <motion.div
+        style={{ opacity: earthOpacity }}
+        className="absolute inset-0 bg-gradient-to-b from-[#04121f] via-[#0284c7]/70 to-[#7dd3fc]/60"
+      >
+        <div className="absolute left-[12%] top-[18%] h-40 w-[420px] rounded-full bg-white/20 blur-[90px]" />
+        <div className="absolute right-[8%] top-[34%] h-36 w-[360px] rounded-full bg-sky-100/20 blur-[80px]" />
+      </motion.div>
+
+      {/* ─── 2. Atmosfer Mars: merah berdebu ─── */}
+      <motion.div
+        style={{ opacity: marsOpacity }}
+        className="absolute inset-0 bg-gradient-to-b from-[#1a090d] via-[#451a1a] to-[#9a3412]"
+      >
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#7c2d12]/60 to-transparent blur-2xl" />
+        <img
+          src="./images/mars.png"
+          alt=""
+          aria-hidden="true"
+          className="absolute -right-16 top-[6%] w-[300px] max-w-[45vw] opacity-25 sm:w-[420px]"
+          onError={(e) => { e.currentTarget.style.display = "none"; }}
+        />
+      </motion.div>
+
+      {/* ─── 4. Cosmic Nebulae (Deep Cerulean & Soft Cosmic Glow) ─── */}
       {theme.auroraEnabled !== false && (
-        <div className="absolute inset-0">
+        <motion.div style={{ opacity: moonOpacity }} className="absolute inset-0">
           <div className="absolute inset-0">
             <div
               className="absolute -top-36 -left-36 w-[700px] h-[700px] rounded-full blur-[110px] opacity-35"
@@ -452,7 +489,7 @@ export default function InteractiveAuroraBackground() {
             ))}
           </motion.div>
 
-        </div>
+        </motion.div>
       )}
 
       {/* ─── 6. Subtle Cosmic Dot-Grid & Constellation Lines ─── */}

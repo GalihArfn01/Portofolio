@@ -38,17 +38,13 @@ export default function ShowcaseOption3() {
           </span>
         </div>
       </div>
-      <ArrowUpRight
-        className={`h-4 w-4 transition-transform ${
-          selectedItem && selectedItem.id === item.id ? "text-sky-400 translate-x-0.5" : "text-slate-600"
-        }`}
-      />
+      <ArrowUpRight className={`h-4 w-4 transition-transform ${selectedItem && selectedItem.id === item.id ? "text-sky-400 translate-x-0.5" : "text-slate-600"}`} />
     </div>
   );
 
   return (
     <div className="grid gap-8 lg:grid-cols-12 items-start">
-      {/* Editorial Index Lists */}
+      {/* Editorial Index Lists (Left Column) — Projects & Certificates kept separate */}
       <div className="lg:col-span-7 space-y-6">
         {projectItems.length > 0 && (
           <div className="space-y-2">
@@ -65,7 +61,7 @@ export default function ShowcaseOption3() {
         )}
       </div>
 
-      {/* Floating Sticky Side Preview Card */}
+      {/* Floating Sticky Side Preview Card (Right Column) */}
       <div className="lg:col-span-5 sticky top-24">
         {selectedItem && (
           <motion.div
@@ -76,12 +72,16 @@ export default function ShowcaseOption3() {
             className="rounded-3xl border border-sky-500/30 bg-[#0B132B]/90 p-7 shadow-2xl backdrop-blur-md"
           >
             <span className="rounded-full bg-sky-950 border border-sky-400/40 px-3 py-1 text-[11px] font-bold text-sky-300 uppercase">
-              {selectedItem.itemType === "project" ? selectedItem.category : "Sertifikasi Kompetensi"}
+              {selectedItem.itemType === "project" ? selectedItem.category : "Certificate Kredensial"}
             </span>
 
-            <h3 className="mt-4 text-xl font-black text-white">{selectedItem.title}</h3>
+            <h3 className="mt-4 text-xl font-black text-white">
+              {selectedItem.title}
+            </h3>
 
-            <p className="mt-2.5 text-xs leading-relaxed text-slate-300">{selectedItem.summary}</p>
+            <p className="mt-2.5 text-xs leading-relaxed text-slate-300">
+              {selectedItem.summary}
+            </p>
 
             <div className="mt-4 flex flex-wrap gap-1.5">
               {(selectedItem.techStack || selectedItem.skills || []).map((t) => (

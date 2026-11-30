@@ -12,6 +12,7 @@ export default function GallerySection() {
   const scrollRef = useRef(null);
 
   // Saat kursor di dalam area galeri, scroll mouse dipetakan ke sumbu horizontal.
+  // Di luar area, event dilepas sehingga scroll halaman tetap vertikal normal.
   useEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
@@ -55,7 +56,7 @@ export default function GallerySection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={viewportOnce}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="mb-10 text-center"
+        className="relative z-10 mb-10 text-center"
       >
         <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-[#6c757d] bg-[#212529]/70 px-3.5 py-1 text-xs font-semibold text-[#79F1F8]">
           <ImageIcon className="h-3.5 w-3.5 text-[#79F1F8]" />
@@ -68,7 +69,10 @@ export default function GallerySection() {
       </motion.div>
 
       {/* Photo strip — horizontal scroll via mouse wheel */}
-      <div ref={scrollRef} className="gallery-scroll relative z-10 flex snap-x snap-proximity gap-5 overflow-x-auto pb-5">
+      <div
+        ref={scrollRef}
+        className="gallery-scroll relative z-10 flex snap-x snap-proximity gap-5 overflow-x-auto pb-5"
+      >
         {gallery.map((photo, index) => (
           <motion.div
             key={photo.id}
@@ -114,6 +118,7 @@ export default function GallerySection() {
       >
         arahkan kursor ke galeri · scroll mouse untuk horizontal <ArrowRight className="h-3.5 w-3.5" />
       </motion.p>
+
     </section>
   );
 }

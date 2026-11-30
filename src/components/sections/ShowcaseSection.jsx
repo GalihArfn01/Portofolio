@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import { Sparkles } from "lucide-react";
 import { usePortfolio } from "../../context/PortfolioContext";
 import { scrollVariants, viewportOnce } from "../../hooks/useScrollAnimation";
+import { EarthHorizon } from "./PlanetHorizons";
 import ShowcaseOption1 from "../showcase/ShowcaseOption1";
 import ShowcaseOption2 from "../showcase/ShowcaseOption2";
 import ShowcaseOption3 from "../showcase/ShowcaseOption3";
@@ -12,13 +13,15 @@ export default function ShowcaseSection() {
 
   return (
     <section id="showcase" className="relative z-10 mx-auto max-w-5xl px-4 py-20">
+      <EarthHorizon />
+
       {/* Section Header */}
       <motion.div
         variants={scrollVariants}
         initial="hidden"
         whileInView="visible"
         viewport={viewportOnce}
-        className="mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4"
+        className="relative z-10 mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4"
       >
         <div>
           <div className="inline-flex items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-950/60 px-3 py-1 text-xs font-semibold text-sky-300 mb-2">
@@ -32,6 +35,7 @@ export default function ShowcaseSection() {
             Jelajahi studi kasus teknis dan sertifikasi kompetensi. Arahkan kursor ke kartu untuk melihat detail.
           </p>
         </div>
+
       </motion.div>
 
       {/* Render active showcase option — melayang ringan (low-gravity) */}

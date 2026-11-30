@@ -1,8 +1,9 @@
 import React from "react";
 import { PortfolioProvider } from "./context/PortfolioContext";
 import InteractiveAuroraBackground from "./components/background/InteractiveAuroraBackground";
-import StackedBackgrounds from "./components/background/StackedBackgrounds";
+import MarsLandscapeBackground from "./components/background/MarsLandscapeBackground";
 import SpaceLoadingScreen from "./components/background/SpaceLoadingScreen";
+import MoonLandscapeBackground from "./components/background/MoonLandscapeBackground";
 import Navbar from "./components/common/Navbar";
 import HeroSection from "./components/sections/HeroSection";
 import AboutSection from "./components/sections/AboutSection";
@@ -24,8 +25,9 @@ export default function App() {
         {/* Layer 0: Interactive Abstract Aurora Background */}
         <InteractiveAuroraBackground />
 
-        {/* Layer 0b: Latar antar-halaman yang saling menimpa dari atas */}
-        <StackedBackgrounds />
+        {/* Layer 0b: Lanskap Bulan (Galeri) & Mars (Kontak) penuh layar */}
+        <MoonLandscapeBackground />
+        <MarsLandscapeBackground />
 
         {/* Layer 1: App Interface & Content */}
         <div className="relative z-10 flex min-h-screen flex-col justify-between">
