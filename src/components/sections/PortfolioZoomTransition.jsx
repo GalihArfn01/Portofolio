@@ -24,7 +24,7 @@ export default function PortfolioZoomTransition() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            style={{ opacity: hintOpacity }}
+            style={{ opacity: textOpacity }}
             className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-950/70 px-3.5 py-1 text-xs font-semibold text-sky-300"
           >
             <Sparkles className="h-3.5 w-3.5 text-sky-400" />
