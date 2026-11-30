@@ -56,7 +56,6 @@ export default function PortfolioZoomTransition() {
             style={{ opacity: hintOpacity, y: hintY }}
             className="mt-6 text-xs font-medium uppercase tracking-widest text-slate-400"
           >
-            Scroll ke bawah untuk menembus portal portofolio ↓
           </motion.p>
         </div>
       </div>

@@ -1,8 +1,7 @@
-import React from "react";
-import { motion } from "motion/react";
+import React, { useRef } from "react";
+import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { Sparkles } from "lucide-react";
 import { usePortfolio } from "../../context/PortfolioContext";
-import { scrollVariants, viewportOnce } from "../../hooks/useScrollAnimation";
 import { EarthHorizon } from "./PlanetHorizons";
 import ShowcaseOption1 from "../showcase/ShowcaseOption1";
 import ShowcaseOption2 from "../showcase/ShowcaseOption2";
@@ -10,18 +9,40 @@ import ShowcaseOption3 from "../showcase/ShowcaseOption3";
 
 export default function ShowcaseSection() {
   const { theme } = usePortfolio();
+  const sectionRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const smooth = useSpring(scrollYProgress, { stiffness: 70, damping: 24, restDelta: 0.001 });
+
+  // Latar bergerak paling lambat, teks & kartu lebih cepat → efek saling menimpa.
+  const backgroundY = useTransform(smooth, [0, 1], [-110, 110]);
+  const titleY = useTransform(smooth, [0, 0.5, 1], [70, -10, -70]);
+  const titleScale = useTransform(smooth, [0, 0.5, 1], [0.94, 1.06, 0.98]);
+  const titleOpacity = useTransform(smooth, [0, 0.12, 0.85, 1], [0.2, 1, 1, 0.3]);
+  const cardsY = useTransform(smooth, [0, 1], [90, -90]);
+  const cardsScale = useTransform(smooth, [0, 0.5, 1], [0.96, 1.02, 0.98]);
+  const previewY = useTransform(smooth, [0, 1], [-40, 60]);
 
   return (
-    <section id="showcase" className="relative z-10 mx-auto max-w-5xl px-4 py-20">
-      <EarthHorizon />
+    <section id="showcase" ref={sectionRef} className="relative isolate mx-auto max-w-5xl px-4 py-20">
+      <EarthHorizon backgroundY={backgroundY} />
+
+      {/* Giant ghost title — lapisan teks yang ditimpa konten */}
+      <motion.span
+        aria-hidden="true"
+        style={{ y: titleY, opacity: useTransform(titleOpacity, (v) => v * 0.09) }}
+        className="pointer-events-none absolute left-1/2 top-24 z-0 -translate-x-1/2 whitespace-nowrap font-display text-[clamp(4rem,18vw,13rem)] font-black uppercase tracking-tighter text-white"
+      >
+        SHOWCASE
+      </motion.span>
 
       {/* Section Header */}
       <motion.div
-        variants={scrollVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={viewportOnce}
-        className="relative z-10 mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4"
+        style={{ y: titleY, scale: titleScale, opacity: titleOpacity }}
+        className="relative z-20 mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 origin-left"
       >
         <div>
           <div className="inline-flex items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-950/60 px-3 py-1 text-xs font-semibold text-sky-300 mb-2">
@@ -35,25 +56,16 @@ export default function ShowcaseSection() {
             Jelajahi studi kasus teknis dan sertifikasi kompetensi. Arahkan kursor ke kartu untuk melihat detail.
           </p>
         </div>
-
       </motion.div>
 
-      {/* Render active showcase option — melayang ringan (low-gravity) */}
+      {/* Baris kartu bergerak lebih cepat dari latar & judul */}
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={viewportOnce}
-        transition={{ duration: 0.4 }}
-        className="relative z-10"
+        style={{ y: cardsY, scale: cardsScale }}
+        className="relative z-10 origin-center"
       >
-        <motion.div
-          animate={{ y: [0, -5, 0] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-        >
-          {theme.activeShowcaseOption === 1 && <ShowcaseOption1 />}
-          {theme.activeShowcaseOption === 2 && <ShowcaseOption2 />}
-          {theme.activeShowcaseOption === 3 && <ShowcaseOption3 />}
-        </motion.div>
+        {theme.activeShowcaseOption === 1 && <ShowcaseOption1 />}
+        {theme.activeShowcaseOption === 2 && <ShowcaseOption2 />}
+        {theme.activeShowcaseOption === 3 && <ShowcaseOption3 previewY={previewY} />}
       </motion.div>
     </section>
   );

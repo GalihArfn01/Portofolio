@@ -5,7 +5,7 @@ import { motion, useScroll, useTransform } from "motion/react";
  * Cakrawala planet reusable: gambar PNG transparan memenuhi lebar layar,
  * melengkung di atas seperti ∩ di posisi footer/bawah section.
  */
-function PlanetLandscape({ src, fadeFrom, dustColor }) {
+function PlanetLandscape({ src, fadeFrom, dustColor, backgroundY }) {
   const ref = React.useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const rise = useTransform(scrollYProgress, [0, 0.7], [80, 0]);
@@ -16,7 +16,7 @@ function PlanetLandscape({ src, fadeFrom, dustColor }) {
       aria-hidden="true"
       className="pointer-events-none absolute bottom-0 left-1/2 z-0 h-[55vh] min-h-[340px] w-screen -translate-x-1/2 overflow-hidden"
     >
-      <motion.div style={{ y: rise }} className="absolute inset-0">
+      <motion.div style={{ y: backgroundY || rise }} className="absolute inset-0">
         <div className={`absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t ${fadeFrom} to-transparent`} />
 
         <img
@@ -50,7 +50,7 @@ function PlanetLandscape({ src, fadeFrom, dustColor }) {
 }
 
 /** Bumi — dipakai di section Showcase, memakai foto lanskap bumi.jpeg. */
-export function EarthHorizon() {
+export function EarthHorizon({ backgroundY }) {
   const ref = React.useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const rise = useTransform(scrollYProgress, [0, 0.7], [70, 0]);
@@ -61,7 +61,7 @@ export function EarthHorizon() {
       aria-hidden="true"
       className="pointer-events-none absolute bottom-0 left-1/2 z-0 h-[75vh] min-h-[420px] w-screen -translate-x-1/2 overflow-hidden"
     >
-      <motion.div style={{ y: rise }} className="absolute inset-0">
+      <motion.div style={{ y: backgroundY || rise }} className="absolute inset-0">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: "url('./images/bumi.jpeg')" }}
@@ -73,8 +73,8 @@ export function EarthHorizon() {
 }
 
 /** Bulan — dipakai di section Galeri. */
-export function MoonHorizon() {
-  return <PlanetLandscape src="./images/bulan.png" fadeFrom="from-[#0f172a]" dustColor="rgba(226,232,240,0.35)" />;
+export function MoonHorizon({ backgroundY }) {
+  return <PlanetLandscape src="./images/bulan.png" fadeFrom="from-[#0f172a]" dustColor="rgba(226,232,240,0.35)" backgroundY={backgroundY} />;
 }
 
 /** Mars — dipakai di section Kontak (footer). */
