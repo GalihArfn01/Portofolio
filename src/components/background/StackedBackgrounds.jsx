@@ -7,9 +7,9 @@ import { motion, useMotionTemplate, useScroll, useSpring, useTransform } from "m
  * Setiap latar baru masuk dari atas dan menutupi latar sebelumnya.
  */
 function BackgroundLayer({ src, progress, enter, overlay, tint }) {
-  // 100% → 0%: lapisan baru dibuka dari atas ke bawah, menutupi lapisan lama.
+  // 100% → 0%: lapisan baru dibuka dari bawah ke atas, menutupi lapisan lama.
   const inset = useTransform(progress, enter, [100, 0]);
-  const clipPath = useMotionTemplate`inset(0 0 ${inset}% 0)`;
+  const clipPath = useMotionTemplate`inset(${inset}% 0 0 0)`;
 
   return (
     <motion.div
