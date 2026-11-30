@@ -5,47 +5,39 @@ import { usePortfolio } from "../../context/PortfolioContext";
 import { viewportOnce } from "../../hooks/useScrollAnimation";
 
 // The Lunar Regolith — palet khusus halaman Galeri
-const CARD = "group relative h-64 shrink-0 snap-center overflow-hidden rounded-3xl border border-[#6c757d] bg-[#212529]/70 shadow-lg backdrop-blur-xl transition-all duration-300 hover:border-[#79F1F8] hover:shadow-[0_0_24px_rgba(121,241,248,0.18)]";
+const CARD = "group relative h-64 shrink-0 overflow-hidden rounded-3xl border border-[#6c757d] bg-[#212529]/70 shadow-lg backdrop-blur-xl transition-all duration-300 hover:border-[#79F1F8] hover:shadow-[0_0_24px_rgba(121,241,248,0.18)]";
 
 export default function GallerySection() {
   const { gallery, setActiveLightboxImage } = usePortfolio();
   const scrollRef = useRef(null);
 
-  // Saat kursor di dalam area galeri, scroll mouse dipetakan ke sumbu horizontal.
-  // Di luar area, event dilepas sehingga scroll halaman tetap vertikal normal.
+  // Wheel mouse → scroll horizontal native (tanpa RAF/snap yang bisa macet).
+  // Di batas kiri/kanan, event dilepas supaya halaman tetap bisa scroll vertikal.
   useEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
 
-    let target = el.scrollLeft;
-    let raf = 0;
-
-    const animate = () => {
-      const diff = target - el.scrollLeft;
-      if (Math.abs(diff) < 0.5) {
-        el.scrollLeft = target;
-        raf = 0;
-        return;
-      }
-      el.scrollLeft += diff * 0.22;
-      raf = requestAnimationFrame(animate);
-    };
-
     const onWheel = (e) => {
-      const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-      if (delta === 0) return;
-      e.preventDefault();
+      const raw = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      if (!raw) return;
 
       const max = el.scrollWidth - el.clientWidth;
-      target = Math.max(0, Math.min(max, target + delta));
-      if (!raf) raf = requestAnimationFrame(animate);
+      if (max <= 0) return;
+
+      const atStart = el.scrollLeft <= 0 && raw < 0;
+      const atEnd = el.scrollLeft >= max - 1 && raw > 0;
+      if (atStart || atEnd) return;
+
+      e.preventDefault();
+
+      // Normalisasi deltaMode: 0 = pixel, 1 = baris, 2 = halaman.
+      const multiplier = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? el.clientHeight : 1;
+      const delta = raw * multiplier;
+      el.scrollLeft = Math.max(0, Math.min(max, el.scrollLeft + delta));
     };
 
     el.addEventListener("wheel", onWheel, { passive: false });
-    return () => {
-      el.removeEventListener("wheel", onWheel);
-      if (raf) cancelAnimationFrame(raf);
-    };
+    return () => el.removeEventListener("wheel", onWheel);
   }, []);
 
   return (
@@ -71,7 +63,7 @@ export default function GallerySection() {
       {/* Photo strip — horizontal scroll via mouse wheel */}
       <div
         ref={scrollRef}
-        className="gallery-scroll relative z-10 flex snap-x snap-proximity gap-5 overflow-x-auto pb-5"
+        className="gallery-scroll relative z-10 flex gap-5 overflow-x-auto pb-5"
       >
         {gallery.map((photo, index) => (
           <motion.div
