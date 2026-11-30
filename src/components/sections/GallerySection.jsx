@@ -16,14 +16,36 @@ export default function GallerySection() {
   useEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
+
+    let target = el.scrollLeft;
+    let raf = 0;
+
+    const animate = () => {
+      const diff = target - el.scrollLeft;
+      if (Math.abs(diff) < 0.5) {
+        el.scrollLeft = target;
+        raf = 0;
+        return;
+      }
+      el.scrollLeft += diff * 0.22;
+      raf = requestAnimationFrame(animate);
+    };
+
     const onWheel = (e) => {
       const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
       if (delta === 0) return;
-      el.scrollLeft += delta;
       e.preventDefault();
+
+      const max = el.scrollWidth - el.clientWidth;
+      target = Math.max(0, Math.min(max, target + delta));
+      if (!raf) raf = requestAnimationFrame(animate);
     };
+
     el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
+    return () => {
+      el.removeEventListener("wheel", onWheel);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
 
   return (

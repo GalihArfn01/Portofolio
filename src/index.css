@@ -27,10 +27,12 @@
 }
 
 @layer utilities {
-  /* Tipografi santai khusus hero (tetap selaras dengan nuansa luar angkasa) */
+  /* Galeri: scroll horizontal halus via wheel mouse */
   .gallery-scroll {
     scrollbar-width: thin;
     scrollbar-color: #79F1F8 transparent;
+    scroll-behavior: auto;
+    overscroll-behavior-x: contain;
   }
 
   .gallery-scroll::-webkit-scrollbar {
