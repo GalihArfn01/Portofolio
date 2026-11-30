@@ -2,7 +2,6 @@ import React, { useEffect, useRef } from "react";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { Image as ImageIcon, ZoomIn, ArrowRight } from "lucide-react";
 import { usePortfolio } from "../../context/PortfolioContext";
-import { MoonHorizon } from "./PlanetHorizons";
 
 // The Lunar Regolith — palet khusus halaman Galeri
 const CARD = "group relative h-72 shrink-0 snap-center overflow-hidden rounded-3xl border border-[#6c757d] bg-[#212529]/70 shadow-2xl shadow-black/60 backdrop-blur-xl transition-colors duration-300 hover:border-[#79F1F8] hover:shadow-[0_0_26px_rgba(121,241,248,0.22)]";
@@ -70,7 +69,6 @@ export default function GallerySection() {
   });
   const smooth = useSpring(scrollYProgress, { stiffness: 70, damping: 24, restDelta: 0.001 });
 
-  const backgroundY = useTransform(smooth, [0, 1], [-120, 120]);
   const titleY = useTransform(smooth, [0, 0.5, 1], [80, -20, -80]);
   const titleScale = useTransform(smooth, [0, 0.5, 1], [0.93, 1.05, 0.98]);
   const ghostY = useTransform(smooth, [0, 1], [60, -100]);
@@ -114,8 +112,6 @@ export default function GallerySection() {
 
   return (
     <section id="gallery" ref={sectionRef} className="relative isolate mx-auto min-h-[75vh] max-w-5xl px-4 py-20">
-      <MoonHorizon backgroundY={backgroundY} />
-
       {/* Teks raksasa di belakang kartu ikut bergeser (parallax) */}
       <motion.span
         aria-hidden="true"
