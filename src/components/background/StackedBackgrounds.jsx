@@ -1,5 +1,5 @@
 import React from "react";
-import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useMotionTemplate, useScroll, useSpring, useTransform } from "motion/react";
 
 /**
  * Latar yang saling menimpa secara vertikal:
@@ -7,14 +7,16 @@ import { motion, useScroll, useSpring, useTransform } from "motion/react";
  * Setiap latar baru masuk dari atas dan menutupi latar sebelumnya.
  */
 function BackgroundLayer({ src, progress, enter, overlay, tint }) {
-  const y = useTransform(progress, enter, ["-100%", "0%"]);
+  // 100% → 0%: lapisan baru dibuka dari atas ke bawah, menutupi lapisan lama.
+  const inset = useTransform(progress, enter, [100, 0]);
+  const clipPath = useMotionTemplate`inset(0 0 ${inset}% 0)`;
 
   return (
     <motion.div
-      style={{ y }}
+      style={{ clipPath }}
       className="absolute inset-0 overflow-hidden"
     >
-      <div className="absolute inset-0 bg-cover bg-bottom" style={{ backgroundImage: `url('${src}')` }} />
+      <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url('${src}')` }} />
       <div className={`absolute inset-0 ${overlay}`} style={{ backgroundColor: tint }} />
     </motion.div>
   );
